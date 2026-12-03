@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FYP Title & Proposal Scoping Tool (Stages 1–3)</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Print Styles to produce a crisp 1-page academic proposal sheet */
+        @media print {
+            body {
+                background-color: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .proposal-paper {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                padding: 24px !important;
+                min-height: auto !important;
+            }
+            /* Ensure page breaks don't split key sections awkwardly */
+            .avoid-break {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar (Hidden during print) -->
+    <header class="no-print bg-slate-900 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 p-2 rounded-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight">FYP Title & Proposal Scoping Tool</h1>
+                    <p class="text-xs text-slate-400">Design Thinking Framework (Stages 1–3) for Engineering & STEM</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="loadSampleData('DEE')" class="px-3 py-2 text-xs sm:text-sm font-medium bg-slate-800 hover:bg-blue-900/60 text-blue-200 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Load DEE Sample
+                </button>
+                <button onclick="loadSampleData('DEP')" class="px-3 py-2 text-xs sm:text-sm font-medium bg-slate-800 hover:bg-emerald-900/60 text-emerald-200 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path></svg>
+                    Load DEP Sample
+                </button>
+                <button onclick="clearForm()" class="px-3 py-2 text-xs sm:text-sm font-medium bg-slate-800 hover:bg-red-900/50 text-slate-200 hover:text-red-200 rounded-lg border border-slate-700 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    Clear Form
+                </button>
+                <button onclick="window.print()" class="px-4 py-2 text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg shadow transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    Print / Save PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Two-Column Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- LEFT COLUMN: Interactive Design Thinking Input Form (Hidden on Print) -->
+        <div class="no-print lg:col-span-5 space-y-6">
+            
+            <!-- Student & Track Details Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    Student & Programme Details
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Student Full Name</label>
+                        <input type="text" id="studentName" oninput="updateProposal()" placeholder="e.g., Aiman Hakim bin Roslan" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Matric Number</label>
+                        <input type="text" id="studentId" oninput="updateProposal()" placeholder="e.g., 05DEE23F1045" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Engineering Programme</label>
+                        <select id="programTrack" onchange="handleProgramChange()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white">
+                            <option value="DEE — Diploma in Electrical and Electronic Engineering">DEE — Diploma in Electrical and Electronic Engineering</option>
+                            <option value="DEP — Diploma in Electronic Engineering (Communication)">DEP — Diploma in Electronic Engineering (Communication)</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Project Supervisor Name</label>
+                        <input type="text" id="supervisorName" oninput="updateProposal()" placeholder="e.g., Ts. Ahmad Faizal bin Zulkifli" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage Navigation Tabs -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="grid grid-cols-3 border-b border-slate-200 bg-slate-50">
+                    <button type="button" onclick="switchTab(1)" id="tab-btn-1" class="py-3 px-2 text-center border-b-2 border-indigo-600 bg-white text-indigo-700 font-semibold text-xs sm:text-sm transition">
+                        <span class="block text-[10px] uppercase tracking-wider text-indigo-500">Stage 1</span>
+                        1. Empathize
+                    </button>
+                    <button type="button" onclick="switchTab(2)" id="tab-btn-2" class="py-3 px-2 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium text-xs sm:text-sm transition">
+                        <span class="block text-[10px] uppercase tracking-wider text-slate-400">Stage 2</span>
+                        2. Define
+                    </button>
+                    <button type="button" onclick="switchTab(3)" id="tab-btn-3" class="py-3 px-2 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium text-xs sm:text-sm transition">
+                        <span class="block text-[10px] uppercase tracking-wider text-slate-400">Stage 3</span>
+                        3. Ideate
+                    </button>
+                </div>
+
+                <!-- STAGE 1: EMPATHIZE -->
+                <div id="stage-panel-1" class="p-5 space-y-4">
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-3 rounded-r-lg">
+                        <p class="text-xs text-blue-800 leading-relaxed">
+                            <strong>Goal:</strong> Understand the human user before choosing hardware. Who faces this issue, and what did you observe during interviews or site visits?
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Target User / Beneficiary Group *</label>
+                        <input type="text" id="targetUser" oninput="updateProposal()" placeholder="e.g., Smallholder pepper farmers in rural Sarawak" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Observed Pain Point / Real-World Frustration *</label>
+                        <textarea id="painPoint" rows="3" oninput="updateProposal()" placeholder="e.g., Farmers walk steep hills daily to manually check soil dampness, often leading to root rot from over-watering or crop stress during dry spells." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Empathy Evidence (Interview / Observation Method)</label>
+                        <input type="text" id="empathyMethod" oninput="updateProposal()" placeholder="e.g., Field observation & interviews with 5 local farmers" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button type="button" onclick="switchTab(2)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition">
+                            Next: Define Problem &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STAGE 2: DEFINE -->
+                <div id="stage-panel-2" class="p-5 space-y-4 hidden">
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-lg">
+                        <p class="text-xs text-amber-800 leading-relaxed">
+                            <strong>Goal:</strong> Narrow down a broad issue into a clear, actionable engineering problem statement and technical constraints.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">"How Might We" (HMW) Problem Statement *</label>
+                        <textarea id="hmwStatement" rows="3" oninput="updateProposal()" placeholder="e.g., How might we enable smallholder farmers to accurately monitor remote soil moisture levels in real time without relying on cellular internet?" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Key Operating Constraints & Scope</label>
+                        <textarea id="constraints" rows="2" oninput="updateProposal()" placeholder="e.g., Must operate off-grid using solar power, transmit up to 1.5 km in hilly terrain, and cost under RM 250 per node." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex justify-between">
+                        <button type="button" onclick="switchTab(1)" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg transition">
+                            &larr; Back
+                        </button>
+                        <button type="button" onclick="switchTab(3)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition">
+                            Next: Ideate Solution &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STAGE 3: IDEATE -->
+                <div id="stage-panel-3" class="p-5 space-y-4 hidden">
+                    <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-lg">
+                        <p class="text-xs text-emerald-800 leading-relaxed">
+                            <strong>Goal:</strong> Explore multiple engineering approaches before locking in your proposed system name and hardware/software architecture.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Alternative Ideas Considered (Brief Comparison)</label>
+                        <textarea id="alternatives" rows="2" oninput="updateProposal()" placeholder="e.g., 1) GSM/4G SMS alerts (rejected: no signal on farm); 2) Wi-Fi mesh (rejected: high power draw); 3) LoRa point-to-point wireless (selected)." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Proposed System / Device Name (Core Noun Phrase) *</label>
+                        <input type="text" id="systemName" oninput="updateProposal()" placeholder="e.g., Solar-Powered LoRa Soil Moisture Monitoring System" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Proposed Hardware, Sensors & Software Stack *</label>
+                        <textarea id="techStack" rows="2" oninput="updateProposal()" placeholder="e.g., ESP32 microcontroller, RFM95W LoRa transceiver, capacitive soil moisture sensor, 6V solar panel + LiFePO4 battery, local OLED gateway." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Primary Measurable Outcome / Goal *</label>
+                        <input type="text" id="primaryOutcome" oninput="updateProposal()" placeholder="e.g., Off-Grid Precision Irrigation Management" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Justification of Chosen Solution *</label>
+                        <textarea id="justification" rows="2" oninput="updateProposal()" placeholder="e.g., Selected because it eliminates recurring cellular data costs while maintaining reliable long-range telemetry." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex justify-start">
+                        <button type="button" onclick="switchTab(2)" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg transition">
+                            &larr; Back to Define
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Title Selector Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-700 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        Select & Refine FYP Title
+                    </h2>
+                    <span class="text-[11px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-medium">Auto-Generated</span>
+                </div>
+                <p class="text-xs text-slate-500 mb-3">Choose one of the synthesized Polytechnic/TVET titles below, then tweak the wording if needed:</p>
+                
+                <div class="space-y-2.5" id="titleOptionsContainer">
+                    <!-- Title Option 1 -->
+                    <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:border-indigo-400 cursor-pointer transition bg-slate-50/50">
+                        <input type="radio" name="selectedTitle" value="0" checked onchange="syncSelectedTitleToEditor()" class="mt-1 text-indigo-600 focus:ring-indigo-500">
+                        <span id="title-opt-0" class="text-xs sm:text-sm font-medium text-slate-800 leading-snug">
+                            Development of a [Proposed System] for [Target User]
+                        </span>
+                    </label>
+
+                    <!-- Title Option 2 -->
+                    <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:border-indigo-400 cursor-pointer transition bg-slate-50/50">
+                        <input type="radio" name="selectedTitle" value="1" onchange="syncSelectedTitleToEditor()" class="mt-1 text-indigo-600 focus:ring-indigo-500">
+                        <span id="title-opt-1" class="text-xs sm:text-sm font-medium text-slate-800 leading-snug">
+                            Design and Implementation of an [Proposed System] for [Primary Outcome]
+                        </span>
+                    </label>
+
+                    <!-- Title Option 3 -->
+                    <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:border-indigo-400 cursor-pointer transition bg-slate-50/50">
+                        <input type="radio" name="selectedTitle" value="2" onchange="syncSelectedTitleToEditor()" class="mt-1 text-indigo-600 focus:ring-indigo-500">
+                        <span id="title-opt-2" class="text-xs sm:text-sm font-medium text-slate-800 leading-snug">
+                            IoT-Based / Automated [Proposed System] for [Target User]
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Editable Final Title Input -->
+                <div class="mt-4 pt-3 border-t border-slate-200">
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="customFinalTitle" class="block text-xs font-semibold text-slate-700">Final Proposal Title (Editable)</label>
+                        <button type="button" onclick="resetCustomTitle()" class="text-[11px] text-indigo-600 hover:text-indigo-800 font-medium">Reset to Selected</button>
+                    </div>
+                    <textarea id="customFinalTitle" rows="2" oninput="handleCustomTitleEdit()" class="w-full px-3 py-2 text-xs sm:text-sm font-medium border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none bg-indigo-50/30"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Live Academic Proposal Sheet Preview (Printable) -->
+        <div class="lg:col-span-7 print-container">
+            <div class="no-print flex items-center justify-between mb-2 px-1">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Live Proposal Scoping Sheet Preview</span>
+                <span class="text-xs text-slate-400">Formatted for A4 / Letter Print</span>
+            </div>
+
+            <!-- Formal Paper Document -->
+            <div class="proposal-paper bg-white rounded-xl shadow-md border border-slate-200 p-6 sm:p-10 min-h-[820px] flex flex-col justify-between">
+                
+                <div>
+                    <!-- Document Header -->
+                    <div class="border-b-2 border-slate-800 pb-4 mb-5 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2">
+                        <div>
+                            <p id="prev-deptHeader" class="text-xs font-bold uppercase tracking-widest text-indigo-700">Department of Electrical Engineering (DEE)</p>
+                            <h2 class="text-xl sm:text-2xl font-serif font-bold text-slate-900 mt-1">Final Year Project (FYP) Proposal Scope</h2>
+                        </div>
+                        <div class="text-left sm:text-right text-xs text-slate-500">
+                            <p>Framework: <strong>Design Thinking (Stages 1–3)</strong></p>
+                            <p id="docDate">Date: </p>
+                        </div>
+                    </div>
+
+                    <!-- Student & Supervisor Metadata Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-lg border border-slate-200 mb-5 text-xs">
+                        <div>
+                            <span class="text-slate-500 block">Student Name:</span>
+                            <span id="prev-studentName" class="font-bold text-slate-900 text-sm">—</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Matric Number:</span>
+                            <span id="prev-studentId" class="font-bold text-slate-900 text-sm">—</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Programme:</span>
+                            <span id="prev-programTrack" class="font-bold text-slate-900 text-xs sm:text-sm">DEE — Diploma in Electrical and Electronic Engineering</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Project Supervisor:</span>
+                            <span id="prev-supervisorName" class="font-bold text-slate-900 text-sm">—</span>
+                        </div>
+                    </div>
+
+                    <!-- Proposed Project Title Box -->
+                    <div class="mb-5 bg-indigo-50/70 border border-indigo-200 rounded-lg p-4 avoid-break">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 block mb-1">Proposed Project Title</span>
+                        <h3 id="prev-finalTitle" class="text-base sm:text-lg font-serif font-bold text-slate-900 leading-snug">
+                            Development of a [Proposed System] for [Target User]
+                        </h3>
+                    </div>
+
+                    <!-- Section 1: Empathize -->
+                    <div class="mb-4 avoid-break">
+                        <div class="flex items-center gap-2 border-b border-slate-200 pb-1.5 mb-2">
+                            <span class="bg-slate-800 text-white text-[10px] font-bold px-2 py-0.5 rounded">STAGE 1</span>
+                            <h4 class="text-sm font-bold uppercase tracking-wide text-slate-800">1.0 Background & User Empathy</h4>
+                        </div>
+                        <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <p><strong class="text-slate-900">Target User / Stakeholder:</strong> <span id="prev-targetUser" class="italic text-slate-400">Not specified yet...</span></p>
+                            <p><strong class="text-slate-900">Observation / Interview Insights:</strong> <span id="prev-empathyMethod" class="italic text-slate-400">Interviews / Site observation</span></p>
+                            <p><strong class="text-slate-900">Core Pain Point:</strong> <span id="prev-painPoint" class="italic text-slate-400">Describe the real-world user frustration observed during fieldwork...</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Define -->
+                    <div class="mb-4 avoid-break">
+                        <div class="flex items-center gap-2 border-b border-slate-200 pb-1.5 mb-2">
+                            <span class="bg-slate-800 text-white text-[10px] font-bold px-2 py-0.5 rounded">STAGE 2</span>
+                            <h4 class="text-sm font-bold uppercase tracking-wide text-slate-800">2.0 Problem Statement (Define)</h4>
+                        </div>
+                        <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <div class="bg-slate-50 border-l-4 border-slate-700 p-2.5 rounded-r">
+                                <strong class="text-slate-900 block text-xs uppercase tracking-wider mb-0.5">"How Might We" (HMW) Statement:</strong>
+                                <span id="prev-hmwStatement" class="font-medium text-slate-800 italic">Define the specific engineering challenge to be solved...</span>
+                            </div>
+                            <p><strong class="text-slate-900">Technical Constraints & Scope:</strong> <span id="prev-constraints" class="italic text-slate-400">Specify power, budget, range, or environmental limits...</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Ideate -->
+                    <div class="mb-5 avoid-break">
+                        <div class="flex items-center gap-2 border-b border-slate-200 pb-1.5 mb-2">
+                            <span class="bg-slate-800 text-white text-[10px] font-bold px-2 py-0.5 rounded">STAGE 3</span>
+                            <h4 class="text-sm font-bold uppercase tracking-wide text-slate-800">3.0 Proposed Methodology & Technical Scope (Ideate)</h4>
+                        </div>
+                        <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <p><strong class="text-slate-900">Alternative Approaches Considered:</strong> <span id="prev-alternatives" class="italic text-slate-400">List alternative technical solutions compared prior to selection...</span></p>
+                            <p><strong class="text-slate-900">Selected Hardware & Software Stack:</strong> <span id="prev-techStack" class="italic text-slate-400">Specify microcontrollers, sensors, communication protocols, and software...</span></p>
+                            <p><strong class="text-slate-900">Justification of Choice:</strong> <span id="prev-justification" class="italic text-slate-400">Explain why this engineering architecture best fits the user constraints...</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supervisor & Student Sign-off Block -->
+                <div class="pt-4 border-t border-slate-300 mt-2 avoid-break">
+                    <p class="text-[11px] text-slate-500 mb-5">
+                        <strong>Declaration:</strong> The above project scope has been formulated using human-centered Design Thinking principles (Stages 1–3) and is submitted for initial FYP title approval.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8 text-xs">
+                        <div>
+                            <div class="border-b border-slate-400 h-8 mb-1"></div>
+                            <p class="font-bold text-slate-800">Student Signature & Date</p>
+                            <p id="sig-studentName" class="text-slate-500">Student Name</p>
+                        </div>
+                        <div>
+                            <div class="border-b border-slate-400 h-8 mb-1"></div>
+                            <p class="font-bold text-slate-800">Project Supervisor Approval & Date</p>
+                            <p id="sig-supervisorName" class="text-slate-500">Lecturer / Academic Supervisor</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Application Logic -->
+    <script>
+        let isTitleManuallyEdited = false;
+
+        // Tailored presets for DEE and DEP programmes
+        const programmePresets = {
+            DEE: {
+                programTrack: 'DEE — Diploma in Electrical and Electronic Engineering',
+                placeholders: {
+                    targetUser: 'e.g., Local automotive workshop operators / residential solar users',
+                    painPoint: 'e.g., Unmonitored inductive motor loads cause low power factor penalties and unexpected energy wastage.',
+                    empathyMethod: 'e.g., Energy bill audit & interviews with 4 local workshop owners',
+                    hmwStatement: 'e.g., How might we monitor and automatically correct single-phase power factor and energy consumption in real time for small workshops?',
+                    constraints: 'e.g., Single-phase 240V AC supply, non-invasive split-core CT sensing, automatic relay switching, BOM under RM 300.',
+                    alternatives: 'e.g., 1) Manual clamp-meter logging (rejected: no real-time correction); 2) Commercial industrial PFC panel (rejected: too costly); 3) Microcontroller-based automated capacitor bank switching (selected).',
+                    systemName: 'Smart Single-Phase Power Factor Correction & Energy Monitoring System',
+                    techStack: 'ESP32 MCU, PZEM-004T Energy Sensor, Zero-Crossing Solid-State Relays, Switched AC Capacitor Bank, Blynk / Local LCD Dashboard.',
+                    primaryOutcome: 'Automated Power Quality & Energy Optimization',
+                    justification: 'Provides affordable, real-time reactive power compensation and load monitoring tailored for small-scale commercial workshops.'
+                },
+                sample: {
+                    studentName: 'Muhammad Danish bin Razak',
+                    studentId: '05DEE23F1088',
+                    supervisorName: 'Ts. Siti Aminah binti Othman',
+                    targetUser: 'Local Automotive Workshop Operators',
+                    painPoint: 'Heavy inductive equipment (air compressors and welding sets) causes poor power factor, leading to utility penalties and undetected energy wastage.',
+                    empathyMethod: 'Site walk-through, monthly electricity bill review, and interviews with 4 workshop owners',
+                    hmwStatement: 'How might we enable small workshop operators to monitor real-time energy usage and automatically correct low single-phase power factor at low cost?',
+                    constraints: 'Must operate safely on 240V AC single-phase supply using non-invasive current transformers, achieve PF > 0.92, and cost below RM 300.',
+                    alternatives: '1) Manual clamp-meter checks (rejected: reactive, no automation); 2) Industrial 3-phase PFC controller (rejected: expensive & oversized); 3) ESP32 automated stepped capacitor bank (selected).',
+                    systemName: 'Automated Single-Phase Power Factor Correction and Energy Monitoring System',
+                    techStack: 'ESP32 Microcontroller, PZEM-004T v3.0 Power Sensor, 4-Channel Zero-Crossing Relay Module, Stepped AC Motor Run Capacitors, 20x4 I2C LCD & Web Dashboard.',
+                    primaryOutcome: 'Real-Time Energy Wastage Reduction in Small Workshops',
+                    justification: 'Combines accurate digital power metering with automated stepped capacitor switching to improve electrical efficiency without costly industrial hardware.'
+                }
+            },
+            DEP: {
+                programTrack: 'DEP — Diploma in Electronic Engineering (Communication)',
+                placeholders: {
+                    targetUser: 'e.g., Rural smallholder pepper farmers in Sarawak',
+                    painPoint: 'e.g., Lack of cellular/4G coverage prevents remote farm telemetry, forcing daily manual hikes across steep terrain.',
+                    empathyMethod: 'e.g., Field observation & interviews with 6 rural smallholders',
+                    hmwStatement: 'e.g., How might we transmit environmental and soil sensor data over long distances without relying on cellular network infrastructure?',
+                    constraints: 'e.g., >2 km non-line-of-sight RF range, off-grid solar battery operation, IP65 weatherproof enclosure, zero monthly telco fees.',
+                    alternatives: 'e.g., 1) GSM/4G cellular telemetry (rejected: no telco coverage on farm); 2) Standard Wi-Fi mesh (rejected: short range & high power draw); 3) Sub-GHz LoRa transceiver nodes with local gateway (selected).',
+                    systemName: 'Off-Grid LoRa Wireless Sensor Network and Local Telemetry Gateway',
+                    techStack: 'ESP32 MCU, SX1276 LoRa Transceiver (915 MHz), Capacitive Soil & DHT22 Sensors, 6V Solar Charging Module, Offline Local Web Dashboard.',
+                    primaryOutcome: 'Long-Range Farm Monitoring Without Cellular Infrastructure',
+                    justification: 'LoRa spread-spectrum modulation achieves multi-kilometer wireless links at ultra-low power with zero recurring cellular subscription costs.'
+                },
+                sample: {
+                    studentName: 'Dayang Nurul Aisyah binti Abang Zaidi',
+                    studentId: '05DEP23F2019',
+                    supervisorName: 'Ir. Ts. Kelvin Wong',
+                    targetUser: 'Rural Smallholder Pepper Farmers in Sarawak',
+                    painPoint: 'Complete absence of 4G/cellular network coverage on hilly farms prevents remote soil and microclimate monitoring, forcing exhausting daily manual inspections.',
+                    empathyMethod: 'On-site farm RF signal check and structured interviews with 6 rural pepper smallholders',
+                    hmwStatement: 'How might we transmit real-time farm sensor data over long distances to the farmhouse without relying on cellular infrastructure or grid power?',
+                    constraints: 'Must maintain reliable RF link over >2 km hilly terrain at 915 MHz, run off-grid via solar harvesting, and host an offline local dashboard.',
+                    alternatives: '1) 4G LTE IoT Gateway (rejected: zero cellular signal in rural valley); 2) 2.4 GHz Wi-Fi Repeater Chain (rejected: severe foliage attenuation); 3) 915 MHz LoRa Star Topology with Local Gateway (selected).',
+                    systemName: 'Solar-Powered LoRa Wireless Telemetry System with Offline Local Gateway',
+                    techStack: 'ESP32-S3 MCU, RFM95W / SX1276 LoRa Transceiver (915 MHz), Capacitive Soil Moisture Sensor, 6V Solar Panel + LiFePO4 BMS, Local Wi-Fi Access Point Dashboard.',
+                    primaryOutcome: 'Long-Range Rural Farm Monitoring Without Cellular Coverage',
+                    justification: 'Sub-GHz LoRa modulation penetrates dense foliage over multi-kilometer distances while operating completely independent of commercial telco networks.'
+                }
+            }
+        };
+
+        // Set current date and initialize DEE placeholders on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            document.getElementById('docDate').textContent = 'Date: ' + today.toLocaleDateString('en-US', options);
+            applyPlaceholders('DEE');
+            updateProposal();
+        });
+
+        // Switch between Stage 1, Stage 2, and Stage 3 tabs
+        function switchTab(stageNumber) {
+            for (let i = 1; i <= 3; i++) {
+                const panel = document.getElementById(`stage-panel-${i}`);
+                const btn = document.getElementById(`tab-btn-${i}`);
+                
+                if (i === stageNumber) {
+                    panel.classList.remove('hidden');
+                    btn.classList.add('border-indigo-600', 'bg-white', 'text-indigo-700', 'font-semibold');
+                    btn.classList.remove('border-transparent', 'text-slate-500', 'font-medium');
+                } else {
+                    panel.classList.add('hidden');
+                    btn.classList.remove('border-indigo-600', 'bg-white', 'text-indigo-700', 'font-semibold');
+                    btn.classList.add('border-transparent', 'text-slate-500', 'font-medium');
+                }
+            }
+        }
+
+        // Apply programme-specific placeholders when switching DEE / DEP
+        function applyPlaceholders(code) {
+            const p = programmePresets[code].placeholders;
+            document.getElementById('targetUser').placeholder = p.targetUser;
+            document.getElementById('painPoint').placeholder = p.painPoint;
+            document.getElementById('empathyMethod').placeholder = p.empathyMethod;
+            document.getElementById('hmwStatement').placeholder = p.hmwStatement;
+            document.getElementById('constraints').placeholder = p.constraints;
+            document.getElementById('alternatives').placeholder = p.alternatives;
+            document.getElementById('systemName').placeholder = p.systemName;
+            document.getElementById('techStack').placeholder = p.techStack;
+            document.getElementById('primaryOutcome').placeholder = p.primaryOutcome;
+            document.getElementById('justification').placeholder = p.justification;
+        }
+
+        // Handle Programme Dropdown Change
+        function handleProgramChange() {
+            const track = document.getElementById('programTrack').value;
+            const code = track.startsWith('DEP') ? 'DEP' : 'DEE';
+            applyPlaceholders(code);
+            updateProposal();
+        }
+
+        // Helper to safely set text with fallback styling
+        function setPreviewText(elementId, value, fallbackText) {
+            const el = document.getElementById(elementId);
+            if (value && value.trim() !== '') {
+                el.textContent = value.trim();
+                el.classList.remove('italic', 'text-slate-400');
+                el.classList.add('text-slate-800');
+            } else {
+                el.textContent = fallbackText;
+                el.classList.add('italic', 'text-slate-400');
+                el.classList.remove('text-slate-800');
+            }
+        }
+
+        // Update live preview and synthesize 3 academic FYP titles
+        function updateProposal() {
+            const studentName = document.getElementById('studentName').value;
+            const studentId = document.getElementById('studentId').value;
+            const programTrack = document.getElementById('programTrack').value;
+            const supervisorName = document.getElementById('supervisorName').value;
+            const progCode = programTrack.startsWith('DEP') ? 'DEP' : 'DEE';
+
+            const targetUser = document.getElementById('targetUser').value;
+            const painPoint = document.getElementById('painPoint').value;
+            const empathyMethod = document.getElementById('empathyMethod').value;
+
+            const hmwStatement = document.getElementById('hmwStatement').value;
+            const constraints = document.getElementById('constraints').value;
+
+            const alternatives = document.getElementById('alternatives').value;
+            const systemName = document.getElementById('systemName').value;
+            const techStack = document.getElementById('techStack').value;
+            const primaryOutcome = document.getElementById('primaryOutcome').value;
+            const justification = document.getElementById('justification').value;
+
+            // Update Department Header & Metadata
+            document.getElementById('prev-deptHeader').textContent = `Department of Electrical Engineering (${progCode})`;
+            document.getElementById('prev-studentName').textContent = studentName.trim() || '—';
+            document.getElementById('sig-studentName').textContent = studentName.trim() || 'Student Name';
+            document.getElementById('prev-studentId').textContent = studentId.trim() || '—';
+            document.getElementById('prev-programTrack').textContent = programTrack;
+            document.getElementById('prev-supervisorName').textContent = supervisorName.trim() || '—';
+            document.getElementById('sig-supervisorName').textContent = supervisorName.trim() || 'Lecturer / Academic Supervisor';
+
+            // Update Stage 1 Preview
+            setPreviewText('prev-targetUser', targetUser, 'Not specified yet...');
+            setPreviewText('prev-empathyMethod', empathyMethod, 'Interviews / Site observation');
+            setPreviewText('prev-painPoint', painPoint, 'Describe the real-world user frustration observed during fieldwork...');
+
+            // Update Stage 2 Preview
+            setPreviewText('prev-hmwStatement', hmwStatement, 'Define the specific engineering challenge to be solved...');
+            setPreviewText('prev-constraints', constraints, 'Specify power, budget, range, or environmental limits...');
+
+            // Update Stage 3 Preview
+            setPreviewText('prev-alternatives', alternatives, 'List alternative technical solutions compared prior to selection...');
+            setPreviewText('prev-techStack', techStack, 'Specify microcontrollers, sensors, communication protocols, and software...');
+            setPreviewText('prev-justification', justification, 'Explain why this engineering architecture best fits the user constraints...');
+
+            // Synthesize 3 Polytechnic/TVET Academic FYP Titles
+            const sysDisplay = systemName.trim() || '[Proposed System]';
+            const userDisplay = targetUser.trim() || '[Target User]';
+            const outcomeDisplay = primaryOutcome.trim() || '[Primary Outcome]';
+            const prefixTag = progCode === 'DEP' ? 'IoT-Based' : 'Automated';
+
+            const generatedTitles = [
+                `Development of a ${sysDisplay} for ${userDisplay}`,
+                `Design and Implementation of an ${sysDisplay} for ${outcomeDisplay}`,
+                `${prefixTag} ${sysDisplay} for ${userDisplay}`
+            ];
+
+            // Update Radio Button Labels
+            generatedTitles.forEach((title, idx) => {
+                document.getElementById(`title-opt-${idx}`).textContent = title;
+            });
+
+            // Sync to editable title box & proposal header unless user manually customized it
+            if (!isTitleManuallyEdited) {
+                const selectedRadio = document.querySelector('input[name="selectedTitle"]:checked');
+                const selectedIndex = selectedRadio ? parseInt(selectedRadio.value, 10) : 0;
+                const chosenTitle = generatedTitles[selectedIndex];
+                document.getElementById('customFinalTitle').value = chosenTitle;
+                document.getElementById('prev-finalTitle').textContent = chosenTitle;
+            }
+        }
+
+        // Triggered when user clicks one of the 3 generated radio options
+        function syncSelectedTitleToEditor() {
+            isTitleManuallyEdited = false;
+            updateProposal();
+        }
+
+        // Triggered when user manually edits the final title textarea
+        function handleCustomTitleEdit() {
+            isTitleManuallyEdited = true;
+            const customVal = document.getElementById('customFinalTitle').value;
+            document.getElementById('prev-finalTitle').textContent = customVal.trim() || 'Proposed Project Title';
+        }
+
+        // Reset manual edits back to the currently selected radio title
+        function resetCustomTitle() {
+            isTitleManuallyEdited = false;
+            updateProposal();
+        }
+
+        // Load Realistic DEE or DEP Sample Data
+        function loadSampleData(code) {
+            const preset = programmePresets[code];
+            if (!preset) return;
+
+            isTitleManuallyEdited = false;
+            document.getElementById('programTrack').value = preset.programTrack;
+            applyPlaceholders(code);
+
+            const s = preset.sample;
+            document.getElementById('studentName').value = s.studentName;
+            document.getElementById('studentId').value = s.studentId;
+            document.getElementById('supervisorName').value = s.supervisorName;
+
+            document.getElementById('targetUser').value = s.targetUser;
+            document.getElementById('painPoint').value = s.painPoint;
+            document.getElementById('empathyMethod').value = s.empathyMethod;
+
+            document.getElementById('hmwStatement').value = s.hmwStatement;
+            document.getElementById('constraints').value = s.constraints;
+
+            document.getElementById('alternatives').value = s.alternatives;
+            document.getElementById('systemName').value = s.systemName;
+            document.getElementById('techStack').value = s.techStack;
+            document.getElementById('primaryOutcome').value = s.primaryOutcome;
+            document.getElementById('justification').value = s.justification;
+
+            document.querySelector('input[name="selectedTitle"][value="0"]').checked = true;
+            updateProposal();
+        }
+
+        // Clear all fields cleanly without using confirm()
+        function clearForm() {
+            isTitleManuallyEdited = false;
+            const inputs = document.querySelectorAll('input[type="text"], textarea');
+            inputs.forEach(input => input.value = '');
+            document.getElementById('programTrack').selectedIndex = 0;
+            applyPlaceholders('DEE');
+            document.querySelector('input[name="selectedTitle"][value="0"]').checked = true;
+            switchTab(1);
+            updateProposal();
+        }
+    </script>
+</body>
+</html>
