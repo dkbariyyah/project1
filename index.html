@@ -105,65 +105,61 @@
                 </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Student Full Name</label>
-                        <input type="text" id="studentName" oninput="updateProposal()" placeholder="e.g., Aiman Hakim bin Roslan" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Student Name</label>
+                        <input type="text" id="studentName" oninput="updateProposal()" placeholder="e.g., Mohamad Syafiq bin Rosli" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Matric Number</label>
-                        <input type="text" id="studentId" oninput="updateProposal()" placeholder="e.g., 05DEE23F1045" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                        <input type="text" id="studentId" oninput="updateProposal()" placeholder="e.g., 05DEE23F1042" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
                     </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Engineering Programme</label>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Engineering Programme (DEE / DEP)</label>
                         <select id="programTrack" onchange="handleProgramChange()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white">
-                            <option value="DEE — Diploma in Electrical and Electronic Engineering">DEE — Diploma in Electrical and Electronic Engineering</option>
-                            <option value="DEP — Diploma in Electronic Engineering (Communication)">DEP — Diploma in Electronic Engineering (Communication)</option>
+                            <option value="DEE — Diploma in Electrical and Electronic Engineering">DEE — Diploma in Electrical & Electronic Eng.</option>
+                            <option value="DEP — Diploma in Electronic Engineering (Communication)">DEP — Diploma in Electronic Eng. (Communication)</option>
                         </select>
                     </div>
-                    <div class="sm:col-span-2">
+                    <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Project Supervisor Name</label>
-                        <input type="text" id="supervisorName" oninput="updateProposal()" placeholder="e.g., Ts. Ahmad Faizal bin Zulkifli" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                        <input type="text" id="supervisorName" oninput="updateProposal()" placeholder="e.g., Ts. Mohd Faizal bin Othman" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
                     </div>
                 </div>
             </div>
 
-            <!-- Stage Navigation Tabs -->
+            <!-- Design Thinking Stages 1-3 Tabbed Card -->
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="grid grid-cols-3 border-b border-slate-200 bg-slate-50">
-                    <button type="button" onclick="switchTab(1)" id="tab-btn-1" class="py-3 px-2 text-center border-b-2 border-indigo-600 bg-white text-indigo-700 font-semibold text-xs sm:text-sm transition">
-                        <span class="block text-[10px] uppercase tracking-wider text-indigo-500">Stage 1</span>
+                <!-- Stage Tabs -->
+                <div class="grid grid-cols-3 border-b border-slate-200 bg-slate-50 text-center">
+                    <button type="button" onclick="switchTab(1)" id="tab-btn-1" class="stage-tab py-3 px-2 text-xs sm:text-sm font-semibold border-b-2 border-indigo-600 bg-white text-indigo-700 transition">
                         1. Empathize
                     </button>
-                    <button type="button" onclick="switchTab(2)" id="tab-btn-2" class="py-3 px-2 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium text-xs sm:text-sm transition">
-                        <span class="block text-[10px] uppercase tracking-wider text-slate-400">Stage 2</span>
+                    <button type="button" onclick="switchTab(2)" id="tab-btn-2" class="stage-tab py-3 px-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
                         2. Define
                     </button>
-                    <button type="button" onclick="switchTab(3)" id="tab-btn-3" class="py-3 px-2 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-700 font-medium text-xs sm:text-sm transition">
-                        <span class="block text-[10px] uppercase tracking-wider text-slate-400">Stage 3</span>
+                    <button type="button" onclick="switchTab(3)" id="tab-btn-3" class="stage-tab py-3 px-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
                         3. Ideate
                     </button>
                 </div>
 
                 <!-- STAGE 1: EMPATHIZE -->
                 <div id="stage-panel-1" class="p-5 space-y-4">
-                    <div class="bg-blue-50 border-l-4 border-blue-500 p-3 rounded-r-lg">
-                        <p class="text-xs text-blue-800 leading-relaxed">
-                            <strong>Goal:</strong> Understand the human user before choosing hardware. Who faces this issue, and what did you observe during interviews or site visits?
-                        </p>
+                    <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900">
+                        <strong>Supervisor Guidance (Stage 1):</strong> Talk to real people in your community first. Identify a genuine daily struggle before picking any hardware or software.
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Target User / Community Group *</label>
+                        <input type="text" id="targetUser" oninput="updateProposal()" placeholder="e.g., Rumah Panjang residents & kampung kedai runcit owners in Serian / Bau" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Target User / Beneficiary Group *</label>
-                        <input type="text" id="targetUser" oninput="updateProposal()" placeholder="e.g., Smallholder pepper farmers in rural Sarawak" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Main Problem / User Struggle (Masalah Utama) *</label>
+                        <textarea id="painPoint" rows="3" oninput="updateProposal()" placeholder="e.g., Heavy rain causes frequent ELCB/MCB power trips, spoiling freezer goods before the owner realizes power is off." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Observed Pain Point / Real-World Frustration *</label>
-                        <textarea id="painPoint" rows="3" oninput="updateProposal()" placeholder="e.g., Farmers walk steep hills daily to manually check soil dampness, often leading to root rot from over-watering or crop stress during dry spells." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Empathy Evidence (Interview / Observation Method)</label>
-                        <input type="text" id="empathyMethod" oninput="updateProposal()" placeholder="e.g., Field observation & interviews with 5 local farmers" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Observation / Interview Evidence</label>
+                        <input type="text" id="empathyMethod" oninput="updateProposal()" placeholder="e.g., Field visit & interviews with 4 kampung kedai runcit owners in Serian" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
 
                     <div class="pt-2 flex justify-end">
@@ -174,26 +170,24 @@
                 </div>
 
                 <!-- STAGE 2: DEFINE -->
-                <div id="stage-panel-2" class="p-5 space-y-4 hidden">
-                    <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-lg">
-                        <p class="text-xs text-amber-800 leading-relaxed">
-                            <strong>Goal:</strong> Narrow down a broad issue into a clear, actionable engineering problem statement and technical constraints.
-                        </p>
+                <div id="stage-panel-2" class="hidden p-5 space-y-4">
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 text-xs text-blue-900">
+                        <strong>Supervisor Guidance (Stage 2):</strong> Write a clear, focused Problem Statement based on your Stage 1 findings, and list the realistic limits of your Diploma prototype.
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">"How Might We" (HMW) Problem Statement *</label>
-                        <textarea id="hmwStatement" rows="3" oninput="updateProposal()" placeholder="e.g., How might we enable smallholder farmers to accurately monitor remote soil moisture levels in real time without relying on cellular internet?" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Problem Statement (Penyataan Masalah) *</label>
+                        <textarea id="hmwStatement" rows="3" oninput="updateProposal()" placeholder="e.g., How to alert kampung shop owners immediately when power trips so frozen food does not spoil..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Key Operating Constraints & Scope</label>
-                        <textarea id="constraints" rows="2" oninput="updateProposal()" placeholder="e.g., Must operate off-grid using solar power, transmit up to 1.5 km in hilly terrain, and cost under RM 250 per node." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Project Limits &amp; Conditions (Had &amp; Syarat Projek)</label>
+                        <textarea id="constraints" rows="2" oninput="updateProposal()" placeholder="e.g., Cost under RM250, battery-operated, works without Wi-Fi, indoor prototype scale." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
                     </div>
 
                     <div class="pt-2 flex justify-between">
                         <button type="button" onclick="switchTab(1)" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg transition">
-                            &larr; Back
+                            &larr; Back to Empathize
                         </button>
                         <button type="button" onclick="switchTab(3)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition">
                             Next: Ideate Solution &rarr;
@@ -202,20 +196,18 @@
                 </div>
 
                 <!-- STAGE 3: IDEATE -->
-                <div id="stage-panel-3" class="p-5 space-y-4 hidden">
-                    <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-lg">
-                        <p class="text-xs text-emerald-800 leading-relaxed">
-                            <strong>Goal:</strong> Explore multiple engineering approaches before locking in your proposed system name and hardware/software architecture.
-                        </p>
+                <div id="stage-panel-3" class="hidden p-5 space-y-4">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs text-emerald-900">
+                        <strong>Supervisor Guidance (Stage 3):</strong> Compare at least 3 technical options before choosing your components, then define your general project title and measurable goal.
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Alternative Ideas Considered (Brief Comparison)</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Proposed Solution Methods (3 Options)</label>
                         <textarea id="alternatives" rows="2" oninput="updateProposal()" placeholder="e.g., 1) GSM/4G SMS alerts (rejected: no signal on farm); 2) Wi-Fi mesh (rejected: high power draw); 3) LoRa point-to-point wireless (selected)." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Proposed System / Device Name (Core Noun Phrase) *</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Proposed Project Title (General) *</label>
                         <input type="text" id="systemName" oninput="updateProposal()" placeholder="e.g., Solar-Powered LoRa Soil Moisture Monitoring System" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
 
@@ -225,12 +217,12 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Primary Measurable Outcome / Goal *</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Expected Outcome / Goal (Measurable) *</label>
                         <input type="text" id="primaryOutcome" oninput="updateProposal()" placeholder="e.g., Off-Grid Precision Irrigation Management" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Justification of Chosen Solution *</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Justification of Proposed Solutions (Why you choose the solutions?) *</label>
                         <textarea id="justification" rows="2" oninput="updateProposal()" placeholder="e.g., Selected because it eliminates recurring cellular data costs while maintaining reliable long-range telemetry." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
                     </div>
 
@@ -350,7 +342,7 @@
                         <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
                             <p><strong class="text-slate-900">Target User / Stakeholder:</strong> <span id="prev-targetUser" class="italic text-slate-400">Not specified yet...</span></p>
                             <p><strong class="text-slate-900">Observation / Interview Insights:</strong> <span id="prev-empathyMethod" class="italic text-slate-400">Interviews / Site observation</span></p>
-                            <p><strong class="text-slate-900">Core Pain Point:</strong> <span id="prev-painPoint" class="italic text-slate-400">Describe the real-world user frustration observed during fieldwork...</span></p>
+                            <p><strong class="text-slate-900">Main Problem / User Struggle:</strong> <span id="prev-painPoint" class="italic text-slate-400">Describe the main problem or daily struggle faced by the user...</span></p>
                         </div>
                     </div>
 
@@ -362,10 +354,10 @@
                         </div>
                         <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
                             <div class="bg-slate-50 border-l-4 border-slate-700 p-2.5 rounded-r">
-                                <strong class="text-slate-900 block text-xs uppercase tracking-wider mb-0.5">"How Might We" (HMW) Statement:</strong>
-                                <span id="prev-hmwStatement" class="font-medium text-slate-800 italic">Define the specific engineering challenge to be solved...</span>
+                                <strong class="text-slate-900 block text-xs uppercase tracking-wider mb-0.5">Problem Statement:</strong>
+                                <span id="prev-hmwStatement" class="font-medium text-slate-800 italic">[Define your clear problem statement in Stage 2]</span>
                             </div>
-                            <p><strong class="text-slate-900">Technical Constraints & Scope:</strong> <span id="prev-constraints" class="italic text-slate-400">Specify power, budget, range, or environmental limits...</span></p>
+                            <p><strong class="text-slate-900">Project Limits &amp; Conditions:</strong> <span id="prev-constraints" class="italic text-slate-400">Specify power, budget, range, or environmental limits...</span></p>
                         </div>
                     </div>
 
@@ -376,9 +368,9 @@
                             <h4 class="text-sm font-bold uppercase tracking-wide text-slate-800">3.0 Proposed Methodology & Technical Scope (Ideate)</h4>
                         </div>
                         <div class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                            <p><strong class="text-slate-900">Alternative Approaches Considered:</strong> <span id="prev-alternatives" class="italic text-slate-400">List alternative technical solutions compared prior to selection...</span></p>
+                            <p><strong class="text-slate-900">Proposed Solution Methods (3 Options):</strong> <span id="prev-alternatives" class="italic text-slate-400">List 3 solution methods compared prior to selection...</span></p>
                             <p><strong class="text-slate-900">Selected Hardware & Software Stack:</strong> <span id="prev-techStack" class="italic text-slate-400">Specify microcontrollers, sensors, communication protocols, and software...</span></p>
-                            <p><strong class="text-slate-900">Justification of Choice:</strong> <span id="prev-justification" class="italic text-slate-400">Explain why this engineering architecture best fits the user constraints...</span></p>
+                            <p><strong class="text-slate-900">Justification of Proposed Solutions:</strong> <span id="prev-justification" class="italic text-slate-400">Explain why this engineering architecture best fits the user constraints...</span></p>
                         </div>
                     </div>
                 </div>
@@ -410,66 +402,66 @@
     <script>
         let isTitleManuallyEdited = false;
 
-        // Tailored presets for DEE and DEP programmes
+        // Tailored Diploma-level presets for DEE and DEP programmes (Sarawak Local Context)
         const programmePresets = {
             DEE: {
                 programTrack: 'DEE — Diploma in Electrical and Electronic Engineering',
                 placeholders: {
-                    targetUser: 'e.g., Local automotive workshop operators / residential solar users',
-                    painPoint: 'e.g., Unmonitored inductive motor loads cause low power factor penalties and unexpected energy wastage.',
-                    empathyMethod: 'e.g., Energy bill audit & interviews with 4 local workshop owners',
-                    hmwStatement: 'e.g., How might we monitor and automatically correct single-phase power factor and energy consumption in real time for small workshops?',
-                    constraints: 'e.g., Single-phase 240V AC supply, non-invasive split-core CT sensing, automatic relay switching, BOM under RM 300.',
-                    alternatives: 'e.g., 1) Manual clamp-meter logging (rejected: no real-time correction); 2) Commercial industrial PFC panel (rejected: too costly); 3) Microcontroller-based automated capacitor bank switching (selected).',
-                    systemName: 'Smart Single-Phase Power Factor Correction & Energy Monitoring System',
-                    techStack: 'ESP32 MCU, PZEM-004T Energy Sensor, Zero-Crossing Solid-State Relays, Switched AC Capacitor Bank, Blynk / Local LCD Dashboard.',
-                    primaryOutcome: 'Automated Power Quality & Energy Optimization',
-                    justification: 'Provides affordable, real-time reactive power compensation and load monitoring tailored for small-scale commercial workshops.'
+                    targetUser: 'e.g., Rumah Panjang residents & kampung kedai runcit owners in Serian / Bau',
+                    painPoint: 'e.g., Heavy rain causes frequent ELCB/MCB power trips, spoiling freezer goods before the owner realizes power is off.',
+                    empathyMethod: 'e.g., Field visit & interviews with 4 kampung kedai runcit owners in Serian',
+                    hmwStatement: 'e.g., How to alert kampung shop owners immediately when power trips so frozen food does not spoil...',
+                    constraints: 'e.g., 240V AC sensing, 12V rechargeable battery backup, works without house Wi-Fi, budget under RM 200.',
+                    alternatives: 'e.g., 1) Normal emergency lamp (no phone alert); 2) Wi-Fi smart plug (fails when router loses power); 3) Arduino + AC voltage sensor + GSM SMS alert (selected).',
+                    systemName: 'Smart Power Trip Alert & Auto-Backup Lighting System',
+                    techStack: 'Arduino Uno, ZMPT101B AC Voltage Sensor, 5V Relay Module, 12V Rechargeable Lead-Acid Battery, Buzzer, and GSM SIM800L SMS Alert Module.',
+                    primaryOutcome: 'Immediate Power Trip Notification & Freezer Loss Prevention',
+                    justification: 'Uses direct AC voltage sensing and a battery-powered GSM SMS alert so the owner receives an SMS even when house Wi-Fi is down, using low-cost local components.'
                 },
                 sample: {
-                    studentName: 'Muhammad Danish bin Razak',
-                    studentId: '05DEE23F1088',
-                    supervisorName: 'Ts. Siti Aminah binti Othman',
-                    targetUser: 'Local Automotive Workshop Operators',
-                    painPoint: 'Heavy inductive equipment (air compressors and welding sets) causes poor power factor, leading to utility penalties and undetected energy wastage.',
-                    empathyMethod: 'Site walk-through, monthly electricity bill review, and interviews with 4 workshop owners',
-                    hmwStatement: 'How might we enable small workshop operators to monitor real-time energy usage and automatically correct low single-phase power factor at low cost?',
-                    constraints: 'Must operate safely on 240V AC single-phase supply using non-invasive current transformers, achieve PF > 0.92, and cost below RM 300.',
-                    alternatives: '1) Manual clamp-meter checks (rejected: reactive, no automation); 2) Industrial 3-phase PFC controller (rejected: expensive & oversized); 3) ESP32 automated stepped capacitor bank (selected).',
-                    systemName: 'Automated Single-Phase Power Factor Correction and Energy Monitoring System',
-                    techStack: 'ESP32 Microcontroller, PZEM-004T v3.0 Power Sensor, 4-Channel Zero-Crossing Relay Module, Stepped AC Motor Run Capacitors, 20x4 I2C LCD & Web Dashboard.',
-                    primaryOutcome: 'Real-Time Energy Wastage Reduction in Small Workshops',
-                    justification: 'Combines accurate digital power metering with automated stepped capacitor switching to improve electrical efficiency without costly industrial hardware.'
+                    studentName: 'Mohamad Syafiq bin Rosli',
+                    studentId: '05DEE23F1042',
+                    supervisorName: 'Ts. Mohd Faizal bin Othman',
+                    targetUser: 'Rumah Panjang Residents & Kampung Kedai Runcit Owners in Serian / Bau, Sarawak',
+                    painPoint: 'During heavy rain and thunderstorms in Sarawak, frequent power trips (ELCB/MCB tripping) cut off electricity to freezers holding frozen food and fish, causing spoilage before residents notice the power is down.',
+                    empathyMethod: 'Interviewed 4 kampung kedai runcit owners in Serian; they only realize the freezer has no power the next morning when the ice has melted.',
+                    hmwStatement: 'To help rural longhouse residents and kampung shop owners in Serian/Bau detect power trips immediately and get automatic emergency lighting so frozen goods do not spoil during blackouts.',
+                    constraints: 'Must safely detect 240V AC outage, operate on 12V rechargeable battery backup during blackout, send alerts without relying on home Wi-Fi, and keep component cost below RM 200.',
+                    alternatives: '1) Normal emergency lamp (only lights up, cannot alert owner if away); 2) Wi-Fi smart plug (fails when house router loses power during a trip); 3) Direct AC voltage sensor with battery-backed GSM SMS alert (selected).',
+                    systemName: 'Smart Power Trip Alert & Auto-Backup Lighting System',
+                    techStack: 'Arduino Uno, ZMPT101B AC Voltage Sensor, 5V Relay Module, 12V Rechargeable Lead-Acid Battery, Buzzer, and GSM SIM800L SMS Alert Module.',
+                    primaryOutcome: 'Instant Power Outage SMS Alert & Emergency Lighting for Rural Shops',
+                    justification: 'Uses direct AC voltage sensing and an independent battery-powered GSM SMS alert so the owner gets a phone message even when house Wi-Fi is down, using low-cost components available at local electronics shops.'
                 }
             },
             DEP: {
                 programTrack: 'DEP — Diploma in Electronic Engineering (Communication)',
                 placeholders: {
-                    targetUser: 'e.g., Rural smallholder pepper farmers in Sarawak',
-                    painPoint: 'e.g., Lack of cellular/4G coverage prevents remote farm telemetry, forcing daily manual hikes across steep terrain.',
-                    empathyMethod: 'e.g., Field observation & interviews with 6 rural smallholders',
-                    hmwStatement: 'e.g., How might we transmit environmental and soil sensor data over long distances without relying on cellular network infrastructure?',
-                    constraints: 'e.g., >2 km non-line-of-sight RF range, off-grid solar battery operation, IP65 weatherproof enclosure, zero monthly telco fees.',
-                    alternatives: 'e.g., 1) GSM/4G cellular telemetry (rejected: no telco coverage on farm); 2) Standard Wi-Fi mesh (rejected: short range & high power draw); 3) Sub-GHz LoRa transceiver nodes with local gateway (selected).',
-                    systemName: 'Off-Grid LoRa Wireless Sensor Network and Local Telemetry Gateway',
-                    techStack: 'ESP32 MCU, SX1276 LoRa Transceiver (915 MHz), Capacitive Soil & DHT22 Sensors, 6V Solar Charging Module, Offline Local Web Dashboard.',
-                    primaryOutcome: 'Long-Range Farm Monitoring Without Cellular Infrastructure',
-                    justification: 'LoRa spread-spectrum modulation achieves multi-kilometer wireless links at ultra-low power with zero recurring cellular subscription costs.'
+                    targetUser: 'e.g., Residents near monsoon drains (parit besar) in Petra Jaya / Batu Kawa, Kuching',
+                    painPoint: 'e.g., Heavy rain and high tide cause monsoon drains to overflow quickly onto kampung roads, stalling motorcycles and cars.',
+                    empathyMethod: 'e.g., Interviews & site check with 5 kampung residents in Petra Jaya',
+                    hmwStatement: 'e.g., How to warn residents and drivers near monsoon drains early when water levels rise dangerously before the road floods...',
+                    constraints: 'e.g., Waterproof ultrasonic sensing, up to 500m wireless RF range without internet data, solar-powered, budget under RM 250.',
+                    alternatives: 'e.g., 1) Wired float switch (wires cut by grass cutters); 2) Cloud IoT phone app (elderly drivers do not check phones while driving); 3) HC-12 433MHz RF wireless beacon signboard (selected).',
+                    systemName: 'Wireless Drain Water Level Monitoring & Road Warning System',
+                    techStack: 'ESP32, JSN-SR04T Waterproof Ultrasonic Sensor, HC-12 Long-Range RF Transceiver Module (433MHz), 12V Solar Panel with Charge Controller, and Red/Yellow/Green LED Beacon + Siren.',
+                    primaryOutcome: 'Early Roadside Flood Warning for Kampung Commuters',
+                    justification: 'HC-12 RF module transmits up to 500m from the drain to the roadside signboard without needing monthly internet data, and visual red/yellow/green warning lights are immediately clear to drivers.'
                 },
                 sample: {
-                    studentName: 'Dayang Nurul Aisyah binti Abang Zaidi',
-                    studentId: '05DEP23F2019',
-                    supervisorName: 'Ir. Ts. Kelvin Wong',
-                    targetUser: 'Rural Smallholder Pepper Farmers in Sarawak',
-                    painPoint: 'Complete absence of 4G/cellular network coverage on hilly farms prevents remote soil and microclimate monitoring, forcing exhausting daily manual inspections.',
-                    empathyMethod: 'On-site farm RF signal check and structured interviews with 6 rural pepper smallholders',
-                    hmwStatement: 'How might we transmit real-time farm sensor data over long distances to the farmhouse without relying on cellular infrastructure or grid power?',
-                    constraints: 'Must maintain reliable RF link over >2 km hilly terrain at 915 MHz, run off-grid via solar harvesting, and host an offline local dashboard.',
-                    alternatives: '1) 4G LTE IoT Gateway (rejected: zero cellular signal in rural valley); 2) 2.4 GHz Wi-Fi Repeater Chain (rejected: severe foliage attenuation); 3) 915 MHz LoRa Star Topology with Local Gateway (selected).',
-                    systemName: 'Solar-Powered LoRa Wireless Telemetry System with Offline Local Gateway',
-                    techStack: 'ESP32-S3 MCU, RFM95W / SX1276 LoRa Transceiver (915 MHz), Capacitive Soil Moisture Sensor, 6V Solar Panel + LiFePO4 BMS, Local Wi-Fi Access Point Dashboard.',
-                    primaryOutcome: 'Long-Range Rural Farm Monitoring Without Cellular Coverage',
-                    justification: 'Sub-GHz LoRa modulation penetrates dense foliage over multi-kilometer distances while operating completely independent of commercial telco networks.'
+                    studentName: 'Dayang Nurul Aina binti Abang Zulkifli',
+                    studentId: '05DEP23F1088',
+                    supervisorName: 'Pn. Siti Aminah binti Hashim',
+                    targetUser: 'Residents Living Near Monsoon Drains (Parit Besar) and Low-Lying Kampung Roads in Petra Jaya / Batu Kawa, Kuching',
+                    painPoint: 'Heavy afternoon rain combined with high tide causes monsoon drains to overflow quickly onto kampung access roads, stalling motorcycles and cars before residents know the water is too deep.',
+                    empathyMethod: 'Spoke with 5 kampung residents in Petra Jaya; they often have to walk out in the rain with a torchlight to check the drain water level before driving to work.',
+                    hmwStatement: 'To alert drivers and residents near monsoon drains in Petra Jaya/Batu Kawa early when water levels rise dangerously using a wireless roadside LED display and buzzer before the road floods.',
+                    constraints: 'Must use a waterproof sensor above the monsoon drain, transmit wirelessly up to 500m without monthly telco data, run on solar/battery power, and display clear roadside visual alerts.',
+                    alternatives: '1) Simple float switch with wired buzzer (wire is easily damaged by grass cutters); 2) Cloud-only IoT app (elderly residents do not check phone apps while driving); 3) HC-12 433MHz RF wireless link to roadside LED beacon (selected).',
+                    systemName: 'Wireless Drain Water Level Monitoring & Road Warning System',
+                    techStack: 'ESP32, JSN-SR04T Waterproof Ultrasonic Sensor, HC-12 Long-Range RF Transceiver Module (433MHz), 12V Solar Panel with TP4056/Charge Controller, and Red/Yellow/Green LED Beacon + Siren.',
+                    primaryOutcome: 'Wireless Roadside Flood Alert Without Internet Dependency',
+                    justification: 'HC-12 RF module transmits up to 500m from the drain to the roadside signboard without needing monthly internet data, and visual red/yellow/green warning lights are immediately clear to drivers.'
                 }
             }
         };
@@ -571,14 +563,14 @@
             // Update Stage 1 Preview
             setPreviewText('prev-targetUser', targetUser, 'Not specified yet...');
             setPreviewText('prev-empathyMethod', empathyMethod, 'Interviews / Site observation');
-            setPreviewText('prev-painPoint', painPoint, 'Describe the real-world user frustration observed during fieldwork...');
+            setPreviewText('prev-painPoint', painPoint, 'Describe the main problem or daily struggle faced by the user...');
 
             // Update Stage 2 Preview
-            setPreviewText('prev-hmwStatement', hmwStatement, 'Define the specific engineering challenge to be solved...');
+            setPreviewText('prev-hmwStatement', hmwStatement, '[Define your clear problem statement in Stage 2]');
             setPreviewText('prev-constraints', constraints, 'Specify power, budget, range, or environmental limits...');
 
             // Update Stage 3 Preview
-            setPreviewText('prev-alternatives', alternatives, 'List alternative technical solutions compared prior to selection...');
+            setPreviewText('prev-alternatives', alternatives, 'List 3 solution methods compared prior to selection...');
             setPreviewText('prev-techStack', techStack, 'Specify microcontrollers, sensors, communication protocols, and software...');
             setPreviewText('prev-justification', justification, 'Explain why this engineering architecture best fits the user constraints...');
 
